@@ -1,0 +1,41 @@
+{
+  "now": "2026-12-20T09:00:00Z",
+  "repositories": {
+    "scout-demo/orbit": {"pushed_at": "2026-12-19T09:00:00Z"},
+    "scout-demo/atlas": {"pushed_at": "2026-12-15T09:00:00Z"}
+  },
+  "items": [
+    {
+      "state": "open",
+      "title": "Support offline map tiles",
+      "html_url": "https://github.com/scout-demo/atlas/issues/72",
+      "updated_at": "2026-12-17T09:00:00Z",
+      "comments": 7,
+      "labels": [{"name": "bounty"}, {"name": "enhancement"}]
+    },
+    {
+      "state": "open",
+      "title": "Document the local setup",
+      "html_url": "https://github.com/scout-demo/orbit/issues/8",
+      "updated_at": "2026-10-01T09:00:00Z",
+      "comments": 32,
+      "labels": [{"name": "bounty"}]
+    },
+    {
+      "state": "open",
+      "title": "Fix retries after a dropped connection",
+      "html_url": "https://github.com/scout-demo/orbit/issues/41",
+      "updated_at": "2026-12-20T09:00:00Z",
+      "comments": 12,
+      "labels": [{"name": "bounty"}, {"name": "bug"}]
+    },
+    {
+      "state": "open",
+      "title": "Add a progress indicator to the CLI",
+      "html_url": "https://github.com/scout-demo/orbit/issues/33",
+      "updated_at": "2026-12-14T09:00:00Z",
+      "comments": 2,
+      "labels": [{"name": "bounty"}, {"name": "good first issue"}]
+    }
+  ]
+}

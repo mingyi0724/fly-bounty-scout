@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bounty Scout · GitHub 悬赏日报</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --mint: #72edc0;
+      --muted: #9aaeb8;
+      --edge: #26343b;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 70% 0%, #102928, transparent 55vh), #0a1116;
+      min-height: 100vh;
+      color: #eff6f9;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    main { width: min(960px, 92%); margin: auto; padding-bottom: 48px }
+    header, .brand, .meta, .hero { display: flex; align-items: center }
+    header { justify-content: space-between; border-bottom: 1px solid var(--edge); padding: 22px 0 }
+    .brand { gap: 10px; font-size: 19px; letter-spacing: -.6px; font-weight: 720 }
+    .brand svg { width: 32px; color: var(--mint) }
+    a { color: inherit; text-decoration: none }
+    a:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px }
+    .download { color: var(--mint); border: 1px solid #30574e; padding: 7px 13px; border-radius: 9px; font-size: 13px }
+    .download:hover { background: #16332c }
+    .hero { justify-content: space-between; min-height: 188px; position: relative; isolation: isolate }
+    .radar { position: absolute; z-index: -1; right: 3%; height: 100%; width: 210px; color: #66dbb2 }
+    time { font: bold 14px var(--mono); letter-spacing: 1.6px; color: var(--mint) }
+    h1 { font-size: clamp(30px, 4.2vw, 42px); margin: 3px 0; letter-spacing: -.04em }
+    .summary, small, .rank, b, .score { color: var(--muted) }
+    .summary { font-size: 14px; font-variant-numeric: tabular-nums }
+    p { color: #efcc8e; background: #272319; border-left: 3px solid #e9af5b; margin: 0 0 14px; padding: 9px 16px; font-size: 14px }
+    ol { padding: 0; margin: 0; list-style: none; display: grid; gap: 12px }
+    li, section, pre { border: 1px solid var(--edge); border-radius: 16px; padding: 24px; background: #111b22 }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere }
+    li { position: relative; display: grid; grid-template-columns: 32px 1fr 80px; gap: 16px; align-items: center }
+    li:hover, li:focus-within { background: #15242a; border-color: #427367 }
+    .rank, .repo, .score { font: 14px var(--mono) }
+    .rank { align-self: start; padding-top: 2px }
+    .info { min-width: 0; overflow-wrap: anywhere }
+    .repo { color: var(--mint); line-height: 1.4 }
+    b { font-weight: normal }
+    h2 { margin: 5px 0 13px; line-height: 1.4; font-size: 20px; letter-spacing: -.3px }
+    h2 a::after { content: ""; position: absolute; inset: 0 }
+    .meta { gap: 6px; flex-wrap: wrap }
+    .meta span { background: #22323e; color: #c3d8e7; font-size: 12px; padding: 3px 9px; border-radius: 6px }
+    .meta span:first-child { background: #17362f; color: #8ee2c1 }
+    small { font-size: 12px; margin-left: 4px }
+    .score { font-size: 12px; text-align: right; white-space: nowrap }
+    strong { font-size: 24px; color: #f6fbff }
+    meter { display: block; margin: 6px 0 0 auto; width: 100%; height: 7px; border: 0; background: var(--edge); border-radius: 8px; overflow: hidden }
+    meter::-webkit-meter-bar { border: 0; background: var(--edge); height: 7px }
+    meter::-webkit-meter-optimum-value { background: var(--mint) }
+    meter::-moz-meter-bar { background: var(--mint) }
+    @media (max-width: 620px) {
+      .radar { right: 0; width: 130px; opacity: .32 }
+      .hero { min-height: 164px }
+      li { grid-template-columns: 1fr 60px; padding: 17px; gap: 11px }
+      .rank { display: none }
+      .score { font-size: 10px }
+      strong { font-size: 19px }
+      h2 { font-size: 17px }
+      .download { padding: 6px 9px; font-size: 12px }
+      small { width: 100%; margin: 3px 0 0 }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2" fill="none"/>
+          <path d="M24 7 19 19 8 25 13 13Z" fill="currentColor"/>
+          <circle cx="16" cy="16" r="2.4" fill="#0a1116"/>
+        </svg>
+        Bounty Scout
+      </div>
+      $download
+    </header>
+    <div class="hero">
+      <div>
+        <time>$date</time>
+        <h1>GitHub 悬赏日报</h1>
+        <div class="summary">$summary</div>
+      </div>
+      <svg class="radar" viewBox="-100 -100 200 200" aria-hidden="true">
+        <g stroke="currentColor" opacity=".22" fill="none">
+          <circle r="72"/><circle r="48"/><circle r="24"/>
+          <path d="M-88 0H88M0-88V88" stroke-dasharray="3 5"/>
+        </g>
+        <g fill="currentColor">
+          <path d="M0 0V-72A72 72 0 0 1 62.35-36Z" opacity=".12"/>
+          <path d="M0 0 62.35-36" stroke="currentColor"/>
+          <circle r="3"/><circle cx="42" cy="-24" r="4"/><circle cx="42" cy="-24" r="10" opacity=".18"/>
+          <circle cx="-46" cy="19" r="3" opacity=".65"/><circle cx="-13" cy="-19" r="2"/>
+        </g>
+      </svg>
+    </div>
+    $notices
+    $content
+  </main>
+</body>
+</html>
